@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Habit Improvement Assistant 2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 min-h-screen flex flex-col items-center justify-center p-6">
+
+  <div class="bg-white shadow-lg rounded-xl p-8 w-full max-w-md">
+    <h2 class="text-2xl font-semibold text-blue-700 mb-6 text-center">AI Habit Improvement Assistant 2.0</h2>
+
+    <form action="/predict" method="POST" class="space-y-4">
+      <div>
+        <label class="block font-medium text-gray-700">Sleep Hours</label>
+        <input type="number" name="sleep" step="0.1" required class="w-full border border-gray-300 p-2 rounded-md focus:ring focus:ring-blue-300">
+      </div>
+      <div>
+        <label class="block font-medium text-gray-700">Study Hours</label>
+        <input type="number" name="study" step="0.1" required class="w-full border border-gray-300 p-2 rounded-md focus:ring focus:ring-blue-300">
+      </div>
+      <div>
+        <label class="block font-medium text-gray-700">Screen Time (hrs)</label>
+        <input type="number" name="screen" step="0.1" required class="w-full border border-gray-300 p-2 rounded-md focus:ring focus:ring-blue-300">
+      </div>
+      <div>
+        <label class="block font-medium text-gray-700">Water Intake (litres)</label>
+        <input type="number" name="water" step="0.1" required class="w-full border border-gray-300 p-2 rounded-md focus:ring focus:ring-blue-300">
+      </div>
+      <div>
+        <label class="block font-medium text-gray-700">Exercise Time (mins)</label>
+        <input type="number" name="exercise" step="1" required class="w-full border border-gray-300 p-2 rounded-md focus:ring focus:ring-blue-300">
+      </div>
+
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition">Analyze My Habits</button>
+    </form>
+  </div>
+
+  <!-- Chatbot -->
+  <div class="fixed bottom-6 right-6 bg-white shadow-xl rounded-lg w-80">
+    <div id="chat-box" class="p-3 h-60 overflow-y-auto border-b border-gray-200">
+      <p class="text-sm text-gray-700"><strong>Coach:</strong> Hi 👋! I’m your Habit Coach. Type “hello” to start chatting.</p>
+    </div>
+    <div class="flex">
+      <input id="user-input" class="flex-grow border-none p-2 text-sm rounded-bl-lg" type="text" placeholder="Ask me something..." />
+      <button id="send-btn" class="bg-blue-600 text-white px-4 rounded-br-lg hover:bg-blue-700">Send</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+</body>
+</html>

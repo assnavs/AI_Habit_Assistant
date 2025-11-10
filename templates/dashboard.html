@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weekly Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 min-h-screen flex flex-col items-center p-8">
+
+  <div class="bg-white shadow-lg rounded-xl p-8 w-full max-w-4xl">
+    <h2 class="text-2xl font-bold text-blue-700 text-center mb-6">📆 Weekly Habit Stats Dashboard</h2>
+
+    {% if message %}
+      <p class="text-center text-gray-600">{{ message }}</p>
+    {% else %}
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
+      <div class="p-4 bg-blue-100 rounded-lg text-center shadow">
+        <h3 class="text-sm text-gray-700">Average Sleep</h3>
+        <p class="text-xl font-bold text-blue-700">{{ values[0] }} hrs</p>
+      </div>
+      <div class="p-4 bg-green-100 rounded-lg text-center shadow">
+        <h3 class="text-sm text-gray-700">Average Study</h3>
+        <p class="text-xl font-bold text-green-700">{{ values[1] }} hrs</p>
+      </div>
+      <div class="p-4 bg-yellow-100 rounded-lg text-center shadow">
+        <h3 class="text-sm text-gray-700">Avg Screen Time</h3>
+        <p class="text-xl font-bold text-yellow-700">{{ values[2] }} hrs</p>
+      </div>
+      <div class="p-4 bg-cyan-100 rounded-lg text-center shadow">
+        <h3 class="text-sm text-gray-700">Avg Water Intake</h3>
+        <p class="text-xl font-bold text-cyan-700">{{ values[3] }} L</p>
+      </div>
+      <div class="p-4 bg-pink-100 rounded-lg text-center shadow">
+        <h3 class="text-sm text-gray-700">Avg Exercise</h3>
+        <p class="text-xl font-bold text-pink-700">{{ values[4] }} min</p>
+      </div>
+      <div class="p-4 bg-purple-100 rounded-lg text-center shadow">
+        <h3 class="text-sm text-gray-700">Avg Productivity</h3>
+        <p class="text-xl font-bold text-purple-700">{{ values[5] }}%</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="/" class="text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700">← Back Home</a>
+    </div>
+
+    {% endif %}
+  </div>
+
+</body>
+</html>
